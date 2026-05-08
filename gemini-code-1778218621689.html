@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold War Intelligence Dossier - Agent ID Generator</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #2b2b2b;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background-color: #3c3c3c;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 { color: #e74c3c; text-transform: uppercase; letter-spacing: 2px; text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: #1e1e1e;
+            border: 1px solid #555;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #c0392b; }
+
+        /* ID Card Styling */
+        #id-card {
+            margin-top: 30px;
+            width: 400px;
+            height: 250px;
+            background-color: #f3e5ab; /* Manilla Folder Color */
+            color: #222;
+            border: 2px solid #888;
+            padding: 20px;
+            display: none;
+            position: relative;
+            box-shadow: 5px 5px 0px #000;
+        }
+        .card-header { border-bottom: 2px solid #222; margin-bottom: 10px; font-weight: bold; text-align: center; }
+        .card-body { display: flex; }
+        .photo-box {
+            width: 100px;
+            height: 120px;
+            border: 2px dashed #555;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            font-size: 0.8em;
+            padding: 5px;
+            margin-right: 15px;
+        }
+        .info-box p { margin: 5px 0; font-size: 0.9em; }
+        .top-secret-stamp {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            border: 3px solid #c0392b;
+            color: #c0392b;
+            padding: 5px;
+            transform: rotate(-15deg);
+            font-weight: bold;
+            opacity: 0.8;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #id-card, #id-card * { visibility: visible; }
+            #id-card { position: absolute; left: 0; top: 0; display: block !important; }
+            button, .container { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Eyes Only: Agent ID</h1>
+        <p style="font-size: 0.8em; text-align: center;">PHASE 1: SECURE YOUR IDENTITY</p>
+        
+        <div class="form-group">
+            <label>Agency (US/CIA or USSR/KGB)</label>
+            <select id="agency">
+                <option value="CIA (United States)">CIA (United States)</option>
+                <option value="KGB (Soviet Union)">KGB (Soviet Union)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Alias (Code Name)</label>
+            <input type="text" id="alias" placeholder="e.g. Operation Sparrow">
+        </div>
+        <div class="form-group">
+            <label>Natural Born Name</label>
+            <input type="text" id="naturalName" placeholder="Real Student Name">
+        </div>
+        <div class="form-group">
+            <label>Mission Theater (Region)</label>
+            <select id="theater">
+                <option value="Latin America">Latin America</option>
+                <option value="Middle East/Africa">Middle East/Africa</option>
+                <option value="Proxy Wars (Asia)">Proxy Wars (Asia)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Target Operation (Conflict)</label>
+            <input type="text" id="operation" placeholder="e.g. Cuba, Iran, Vietnam">
+        </div>
+        
+        <button onclick="generateID()">Generate Identity</button>
+        <button onclick="window.print()" style="background-color: #555; margin-top: 10px;">Print ID Card</button>
+    </div>
+
+    <div id="id-card">
+        <div class="card-header">COLD WAR INTELLIGENCE DOSSIER: AGENT ID</div>
+        <div class="card-body">
+            <div class="photo-box">HAND-DRAWN PHOTO REQUIRED</div>
+            <div class="info-box">
+                <p><strong>AGENCY:</strong> <span id="res-agency"></span></p>
+                <p><strong>ALIAS:</strong> <span id="res-alias"></span></p>
+                <p><strong>NAME:</strong> <span id="res-name"></span></p>
+                <p><strong>THEATER:</strong> <span id="res-theater"></span></p>
+                <p><strong>TARGET:</strong> <span id="res-op"></span></p>
+            </div>
+        </div>
+        <div class="top-secret-stamp">CLASSIFIED</div>
+    </div>
+
+    <script>
+        function generateID() {
+            document.getElementById('res-agency').innerText = document.getElementById('agency').value;
+            document.getElementById('res-alias').innerText = document.getElementById('alias').value;
+            document.getElementById('res-name').innerText = document.getElementById('naturalName').value;
+            document.getElementById('res-theater').innerText = document.getElementById('theater').value;
+            document.getElementById('res-op').innerText = document.getElementById('operation').value;
+            
+            document.getElementById('id-card').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
